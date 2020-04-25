@@ -40,6 +40,14 @@ rpn_probs = tf.boolean_mask(rpn_probs, valid_flags)
 
 ix = tf.nn.top_k(rpn_probs, pre_nms_limit, sorted=True).indices  
 
+proposals = tf.gather(proposals, indices)  # [2000, 4]
+
 ## detection/bbox/transforms.py
 
-result = tf.stack([y1, x1, y2, x2], axis=1)
+result = tf.stack([y1, x1, y2, x2], axis=1)  
+
+y1, x1, y2, x2 = tf.split(box, 4, axis=1)  
+
+y1 = tf.maximum(tf.minimum(y1, wy2), wy1)  
+x1 = tf.maximum(tf.minimum(x1, wx2), wx1)
+    
