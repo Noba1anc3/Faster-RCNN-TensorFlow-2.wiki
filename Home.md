@@ -1,8 +1,10 @@
-train_model.py  
+## train_model.py
+
 assert tf.__version__.startswith('2.')  
 img_mean = (123.675, 116.28, 103.53)
 
-dataset/coco.py  
+## dataset/coco.py
+
 if subset not in ['train', 'val']:  
     raise AssertionError('subset must be "train" or "val".')
 
@@ -22,11 +24,20 @@ ann = dict(
     bboxes_ignore=gt_bboxes_ignore  
 )
 
-core/anchor/anchor_generator.py  
+## core/anchor/anchor_generator.py
+
 anchors = tf.stop_gradient(anchors)
 
 scales, ratios = tf.meshgrid([float(scale)], ratios)
 
 valid_flags = tf.where(y_center <= img_shape[0], valid_flags, zeros)
 
+## detection/models/rpn_heads/rpn_head.py
 
+valid_flags = tf.cast(valid_flags, tf.bool)  
+
+rpn_probs = tf.boolean_mask(rpn_probs, valid_flags)  
+
+ix = tf.nn.top_k(rpn_probs, pre_nms_limit, sorted=True).indices  
+
+result = tf.stack([y1, x1, y2, x2], axis=1)
