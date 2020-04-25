@@ -40,4 +40,6 @@ rpn_probs = tf.boolean_mask(rpn_probs, valid_flags)
 
 ix = tf.nn.top_k(rpn_probs, pre_nms_limit, sorted=True).indices  
 
+## detection/bbox/transforms.py
+
 result = tf.stack([y1, x1, y2, x2], axis=1)
