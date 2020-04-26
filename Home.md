@@ -42,7 +42,7 @@ ix = tf.nn.top_k(rpn_probs, pre_nms_limit, sorted=True).indices
 
 proposals = tf.gather(proposals, indices)  # [2000, 4]
 
-## detection/bbox/transforms.py
+## detection/core/bbox/transforms.py
 
 result = tf.stack([y1, x1, y2, x2], axis=1)  
 
@@ -51,8 +51,7 @@ y1, x1, y2, x2 = tf.split(box, 4, axis=1)
 y1 = tf.maximum(tf.minimum(y1, wy2), wy1)  
 x1 = tf.maximum(tf.minimum(x1, wx2), wx1)
 
-## detection/core/anchor/anchor_target.py
+## detection/core/bbox/bbox_target.py
 
-target_matchs = tf.where(anchor_iou_max >= self.pos_iou_thr,  
-    tf.ones(anchors.shape[0], dtype=tf.int32), target_matchs)
-
+# normalize (y1, x1, y2, x2) => 0~1
+gt_boxes = gt_boxes / tf.constant([H, W, H, W], dtype=tf.float32)
