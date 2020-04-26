@@ -50,4 +50,9 @@ y1, x1, y2, x2 = tf.split(box, 4, axis=1)
 
 y1 = tf.maximum(tf.minimum(y1, wy2), wy1)  
 x1 = tf.maximum(tf.minimum(x1, wx2), wx1)
-    
+
+## detection/core/anchor/anchor_target.py
+
+target_matchs = tf.where(anchor_iou_max >= self.pos_iou_thr,  
+    tf.ones(anchors.shape[0], dtype=tf.int32), target_matchs)
+
