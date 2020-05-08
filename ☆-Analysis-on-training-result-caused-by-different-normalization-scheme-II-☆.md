@@ -8,6 +8,12 @@
 - shuffle : False
 - test_dataset_pad_mode : non-fixed
 
+### Loss
+#### RPN
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn8ZvU6A*JYsM4jWewawGd.x1k5Diwear0fKE05Qczl1pHjP4PowiqL1IFLn1YeWUdw!!/b&bo=5QJuAuUCbgIDCSw!&rf=viewer_4)
+#### RCNN
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn4ixAYzuJDiv5yxUkwVffHCJvIuA2zOfNbG1FdqokNzs3wT0SDPzVcHIy7dDKjcNIA!!/b&bo=7AJuAuwCbgIDCSw!&rf=viewer_4)
+
 ### Evaluation results for bbox
 #### Average Precision
 | Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
@@ -85,6 +91,12 @@
 - img_std : (58.395, 57.12, 57.375)
 - shuffle : False
 - test_dataset_pad_mode : non-fixed
+- 
+### Loss
+#### RPN
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPnwvU1NfInIXIDlNx7m7Qvynb9nD6afuZpxlS4GkmWPCiaTUa0w.xumMb2xAMnB5H7A!!/b&bo=5gJqAuYCagIDCSw!&rf=viewer_4)
+#### RCNN
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm6mnf3v2fookUkWS3JK0mQEbG2ktxomY1ZBkHC.GKmpl2*s136*UdNmuWdFWmQVVVKIlCjPrJMifsbyqXThDCKo!/b&bo=6QJpAukCaQIDGTw!&rf=viewer_4)
 
 ### Evaluation results for bbox
 #### Average Precision
@@ -139,4 +151,18 @@
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPnyu8dulCyJ5laj8Dcm9GdsNOoS*2inbyy.bxrWNjgoTxeH4mTU7hc4kjek.EW.8F8g!!/b&bo=RQLhAUUC4QEDCSw!&rf=viewer_4)
 
 ## Comparison
+### Loss
+#### rpn_cls
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm4rousSz5CSD2sqlVrZATyFXV9kKfHW5JdCE8SZTehnsuVyBGSUhKuerfBrsaR.H.FSup0I6nFo5qZ9h08bRq*4!/b&bo=4gJrAuICawIDGTw!&rf=viewer_4)
+
+#### rpn_box
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn.c6i0WSEymQ1ofPUt85zRVmfSI8QZvhIVixje5ARfSx*xBUoqRFAMxj5J3tC2z33w!!/b&bo=6AJpAugCaQIDCSw!&rf=viewer_4)
+
+#### rcnn_cls
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn8tY32qia7y.y0Si5KeHwlbwyEQgwaLlVka7I9.dgV5.RyjkVrmTbxfdC1XKxVrn2w!!/b&bo=5gJrAuYCawIDCSw!&rf=viewer_4)
+
+#### rcnn_box
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm8tcMbZPBI5d6ksyZsNEYnajyFZ7xyQA8iQJ3JVT4arYo0Ro*f0yOw8AuU091Lx6fxdsMYPfSunQXS.uziCJG68!/b&bo=6wJqAusCagIDGTw!&rf=viewer_4)
+
+### Evaluation
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpmxIT4b**SQhrHn6NAn98RVNPQvml82nEWGkQemceMb78Y2pOnzhC.ocBsHnTfSQm0YjwcvdKn.Bc*g4RzGizWbc!/b&bo=TALgAUwC4AEDGTw!&rf=viewer_4)
