@@ -91,12 +91,12 @@
 - img_std : (58.395, 57.12, 57.375)
 - shuffle : False
 - test_dataset_pad_mode : non-fixed
-- 
+
 ### Loss
 #### RPN
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPnwvU1NfInIXIDlNx7m7Qvynb9nD6afuZpxlS4GkmWPCiaTUa0w.xumMb2xAMnB5H7A!!/b&bo=5gJqAuYCagIDCSw!&rf=viewer_4)
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm7swlrlmee2tcLf*z5ypdYhBKU8yx55hWeEDavrv0CPD5KxipJi9z7lz4xS*NO.NyOnGZatYf4NQuLLwef*aUjA!/b&bo=OwLJATsCyQEDGTw!&rf=viewer_4)
 #### RCNN
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm6mnf3v2fookUkWS3JK0mQEbG2ktxomY1ZBkHC.GKmpl2*s136*UdNmuWdFWmQVVVKIlCjPrJMifsbyqXThDCKo!/b&bo=6QJpAukCaQIDGTw!&rf=viewer_4)
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn3732zSqU3KzBAOljguEzsU.rplK1D66VbUIwJXsxVIBlskLO0KgT*wXwCdPWf4zxw!!/b&bo=NwLVATcC1QEDCSw!&rf=viewer_4)
 
 ### Evaluation results for bbox
 #### Average Precision
@@ -150,6 +150,71 @@
 ### Comparison with before
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPnyu8dulCyJ5laj8Dcm9GdsNOoS*2inbyy.bxrWNjgoTxeH4mTU7hc4kjek.EW.8F8g!!/b&bo=RQLhAUUC4QEDCSw!&rf=viewer_4)
 
+## avg mean of ImageNet and avg std of (1. 1. 1.)
+### Config
+- batchsize : 2
+- flip_ratio : 0
+- learning_rate : 1e-4
+- img_mean : (123.675, 116.28, 103.53)
+- img_std : (1., 1., 1.)
+- shuffle : False
+- test_dataset_pad_mode : non-fixed
+
+### Loss
+#### RPN
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm.bkS2YN.5XqOa8lHCcI0TaXGGn2FJ0jID1AgvAXvzY5Pi*AJbqOcKnJM6xGqlDrFQlEh*qw8eFUDOUpBj7AzhI!/b&bo=PALTATwC0wEDGTw!&rf=viewer_4)
+#### RCNN
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm86fIPmTPmy8LgsYKO8TfBb5i3CZ5ISh5M1Z2Z29*esN2zjXP7ENyxtsudas.pcwQeEEJJkU7XWXlTa6394YYfM!/b&bo=XwLwAV8C8AEDGTw!&rf=viewer_4)
+
+### Evaluation results for bbox
+#### Average Precision
+| Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
+|:-----:|:----:|:----:|:----:|:---:|:-----:|:-----:|
+|   500 |  1.0 |  4.3 |  0.1 | nan |   0.0 |   1.0 |
+|  1000 |  3.1 | 12.9 |  0.7 | nan |   0.5 |   3.9 |
+|  1500 |  4.1 | 14.2 |  1.4 | nan |   0.6 |   5.1 |
+|  2000 |  9.8 | 27.3 |  4.0 | nan |   4.6 |  11.2 |
+|  2500 | 10.3 | 30.5 |  3.5 | nan |   6.3 |  11.4 |
+|  3000 | 13.7 | 37.9 |  5.6 | nan |   9.3 |  14.3 |
+|  3500 | 13.1 | 32.9 |  8.3 | nan |  10.5 |  14.1 |
+|  4000 | 20.1 | 46.8 | 13.1 | nan |  15.9 |  20.6 |
+|  4500 | 18.2 | 47.1 |  9.1 | nan |  12.9 |  18.8 |
+|  5000 | 22.6 | 50.4 | 17.2 | nan |  17.3 |  23.3 |
+|  5500 | 26.5 | 54.4 | 23.4 | nan |  23.9 |  26.2 |
+|  6000 | 23.7 | 52.8 | 18.6 | nan |  15.0 |  25.5 |
+|  6500 | 24.6 | 51.3 | 21.1 | nan |  17.4 |  25.8 |
+|  7000 | 27.3 | 57.7 | 22.7 | nan |  23.7 |  27.6 |
+|  7500 | 27.6 | 56.7 | 24.6 | nan |  20.7 |  28.6 |
+|  8000 | 28.3 | 58.3 | 26.0 | nan |  21.9 |  28.8 |
+|  8500 | 27.8 | 59.2 | 22.0 | nan |  21.4 |  28.2 |
+|  9000 | 31.5 | 63.4 | 26.1 | nan |  27.9 |  31.2 |
+|  9500 | 31.8 | 62.4 | 29.7 | nan |  27.4 |  31.8 |
+| 10000 | 30.5 | 61.8 | 28.1 | nan |  30.4 |  29.9 |
+
+#### Average Recall
+| Batch |  AR1 | AR10 | AR100 | ARs |  ARm |  ARl |
+|:-----:|:----:|:----:|:-----:|:---:|:----:|:----:|
+|   500 |  0.6 |  3.9 |   5.7 | nan |  0.0 |  5.8 |
+|  1000 |  5.9 | 12.4 |  14.6 | nan |  2.6 | 15.8 |
+|  1500 |  7.2 | 14.2 |  16.6 | nan |  6.7 | 17.1 |
+|  2000 | 13.7 | 23.3 |  26.0 | nan | 14.9 | 26.8 |
+|  2500 | 14.6 | 24.8 |  27.0 | nan | 13.7 | 27.9 |
+|  3000 | 19.1 | 31.4 |  33.7 | nan | 24.0 | 33.4 |
+|  3500 | 16.6 | 28.5 |  30.8 | nan | 24.1 | 30.2 |
+|  4000 | 23.4 | 36.5 |  38.8 | nan | 33.4 | 38.0 |
+|  4500 | 18.8 | 30.8 |  32.9 | nan | 19.2 | 33.4 |
+|  5000 | 24.7 | 38.7 |  41.4 | nan | 35.4 | 41.4 |
+|  5500 | 27.7 | 41.2 |  43.7 | nan | 34.4 | 43.2 |
+|  6000 | 24.4 | 38.6 |  40.3 | nan | 27.5 | 40.6 |
+|  6500 | 25.0 | 38.9 |  41.2 | nan | 33.8 | 41.3 |
+|  7000 | 27.7 | 42.8 |  45.4 | nan | 39.0 | 45.5 |
+|  7500 | 28.0 | 43.3 |  45.9 | nan | 42.0 | 45.4 |
+|  8000 | 28.5 | 44.7 |  46.9 | nan | 41.6 | 46.3 |
+|  8500 | 28.1 | 43.6 |  45.0 | nan | 35.7 | 44.3 |
+|  9000 | 30.0 | 46.3 |  48.1 | nan | 42.8 | 48.0 |
+|  9500 | 30.0 | 46.3 |  48.0 | nan | 41.4 | 47.8 |
+| 10000 | 29.4 | 45.1 |  47.1 | nan | 44.2 | 46.5 |
+
 ## Comparison
 ### Loss
 #### rpn_cls
@@ -165,4 +230,7 @@
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm8tcMbZPBI5d6ksyZsNEYnajyFZ7xyQA8iQJ3JVT4arYo0Ro*f0yOw8AuU091Lx6fxdsMYPfSunQXS.uziCJG68!/b&bo=6wJqAusCagIDGTw!&rf=viewer_4)
 
 ### Evaluation
+### ImageNet's Mean and Std & Without Normalization
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpmxIT4b**SQhrHn6NAn98RVNPQvml82nEWGkQemceMb78Y2pOnzhC.ocBsHnTfSQm0YjwcvdKn.Bc*g4RzGizWbc!/b&bo=TALgAUwC4AEDGTw!&rf=viewer_4)
+### ImageNet's Mean and Std & ImageNet's Mean and Std of (1. 1. 1.)
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn79j8bmECsaLbrGqIkQR9e6VghAKSwSMIK6I5YF8fn.P92mzrg1uNmgkon7o1MDxaQ!!/b&bo=OALpATgC6QEDCSw!&rf=viewer_4)
