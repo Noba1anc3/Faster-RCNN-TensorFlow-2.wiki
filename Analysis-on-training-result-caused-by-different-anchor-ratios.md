@@ -1,6 +1,33 @@
-## Anchor_ratio = (0.5 1. 2.)
-### Evaluation results for bbox
-#### Average Precision
+## Comparison
+我们将anchor_ratio分别设为(0.5 1. 2.)(原有)、(1. 2. 4.)、(1. 3. 6.)。其在验证集上的表现如下。
+### mAP
+#### (0.5 1. 2.) & (1. 3. 6.)
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPnx.Sgh7a3NRcL4tNklRUNnVltpyKeJXxs0UylxW1vyqq81xmLp9flMBHKUug.ZOrgw!!/b&bo=TQLbAU0C2wEDCSw!&rf=viewer_4)
+
+#### (0.5 1. 2.) & (1. 2. 4.)
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn9014On8fFIZtjjKnTZFlzIka1Pht2BHPe1wCUKS03i7EZFMn4vc8R2NT8XYckFt2g!!/b&bo=PgLNAT4CzQEDCSw!&rf=viewer_4)
+
+### ARm
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm*KlST8556x.iQ9TN6l19KkqQO6JUL9qnZynIy9sX1Jlfe2LsfERwjFUJeqgYqh9SKSjHaxgKz5htaqfBscYKkI!/b&bo=OQLFATkCxQEDGTw!&rf=viewer_4)
+
+### ARl
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm4Rci70abP1S2WdzcACckwtbt6fPp8Pzic8kIfcrPMwbEOd0e8Rjiza6zOiiLHX4RO0QO18lnUL6UL8An72bkfw!/b&bo=NwLKATcCygEDGTw!&rf=viewer_4)
+
+## Conclusion
+### mAP
+可以看到原始Anchor = (0.5  1.  2.)的训练效果最好，(1.  2.  4.)和(1.  3.  6.)的效果分别次之。该公司章程数据集当中绝大多数框的宽高比都大于1，通过图示可以发现，纵使在训练的初期阶段更大的Anchor有着接近甚至超越原始Anchor的测试表现。但随着训练过程深入，网络逐渐收敛，彼此之间的差距甚至达到了10%。  
+因此，我们可以推断，无论自身数据集有怎样的特点。设置一个全面的Anchor对于提高准确率是最好的选择。
+
+### AR
+对于章和节，其尺寸多在ARm定义的范围之内。而对于条，其尺寸多在ARl定义的范围之内。  
+可以看到在训练初期，有着一定优势的高宽高比Anchor的召回率较高。但随着训练深入，原始Anchor的召回率领先在前。  
+因此，我们可以推断，无论自身数据集有怎样的特点。设置一个全面的Anchor对于提高召回率是最好的选择。
+
+
+## 附录
+### Anchor_ratio = (0.5 1. 2.)
+#### Evaluation results for bbox
+##### Average Precision
 | Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
 |:-----:|:----:|:----:|:----:|:---:|:-----:|:-----:|
 |   500 |  0.8 |  3.8 |  0.1 | nan |   0.0 |   0.8 |
@@ -32,7 +59,7 @@
 | 13500 | 54.6 | 85.2 | 66.8 | nan |  46.2 |  54.2 |
 | 14000 | 40.4 | 81.0 | 31.9 | nan |  38.0 |  39.6 |
 
-#### Average Recall
+##### Average Recall
 | Batch |  AR1 | AR10 | AR100 | ARs |  ARm |  ARl |
 |:-----:|:----:|:----:|:-----:|:---:|:----:|:----:|
 |   500 |  0.5 |  3.3 |   5.3 | nan |  0.0 |  5.3 |
@@ -65,9 +92,9 @@
 | 14000 | 33.7 | 49.4 |  49.5 | nan | 44.0 | 49.7 |
 
 
-## Anchor_ratio = (1. 3. 6.)
-### Evaluation results for bbox
-#### Average Precision
+### Anchor_ratio = (1. 3. 6.)
+#### Evaluation results for bbox
+##### Average Precision
 | Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
 |:-----:|:----:|:----:|:----:|:---:|:-----:|:-----:|
 |   500 |  0.5 |  2.5 |  0.0 | nan |   0.0 |   0.5 |
@@ -94,7 +121,7 @@
 | 11000 | 39.2 | 74.7 | 39.6 | nan |  40.3 |  38.4 |
 | 11500 | 41.3 | 72.4 | 44.7 | nan |  41.6 |  39.6 |
 
-#### Average Recall
+##### Average Recall
 | Batch |  AR1 | AR10 | AR100 | ARs |  ARm |  ARl |
 |:-----:|:----:|:----:|:-----:|:---:|:----:|:----:|
 |   500 |  0.4 |  2.3 |   3.5 | nan |  0.0 |  3.5 |
@@ -121,9 +148,9 @@
 | 11000 | 34.4 | 54.0 |  55.3 | nan | 59.8 | 53.9 |
 | 11500 | 34.8 | 54.3 |  55.2 | nan | 54.2 | 54.6 |
 
-## Anchor_ratio = (1. 2. 4.)
-### Evaluation results for bbox
-#### Average Precision
+### Anchor_ratio = (1. 2. 4.)
+#### Evaluation results for bbox
+##### Average Precision
 | Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
 |:-----:|:----:|:----:|:----:|:---:|:-----:|:-----:|
 |   500 |  0.3 |  1.5 |  0.1 | nan |   0.2 |   0.4 |
@@ -147,7 +174,7 @@
 |  9500 | 42.2 | 72.8 | 49.5 | nan |  39.3 |  41.7 |
 | 10000 | 40.7 | 71.6 | 45.7 | nan |  41.7 |  40.4 |
 
-#### Average Recall
+##### Average Recall
 | Batch |  AR1 | AR10 | AR100 | ARs |  ARm |  ARl |
 |:-----:|:----:|:----:|:-----:|:---:|:----:|:----:|
 |   500 |  0.5 |  2.8 |   3.1 | nan |  0.2 |  3.4 |
@@ -171,16 +198,3 @@
 |  9500 | 37.6 | 56.4 |  58.0 | nan | 57.6 | 57.6 |
 | 10000 | 35.2 | 54.1 |  55.4 | nan | 61.1 | 54.9 |
 
-## Comparison
-### mAP
-#### (0.5 1. 2.) & (1. 3. 6.)
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPnx.Sgh7a3NRcL4tNklRUNnVltpyKeJXxs0UylxW1vyqq81xmLp9flMBHKUug.ZOrgw!!/b&bo=TQLbAU0C2wEDCSw!&rf=viewer_4)
-
-#### (0.5 1. 2.) & (1. 2. 4.)
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn9014On8fFIZtjjKnTZFlzIka1Pht2BHPe1wCUKS03i7EZFMn4vc8R2NT8XYckFt2g!!/b&bo=PgLNAT4CzQEDCSw!&rf=viewer_4)
-
-### ARm
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm*KlST8556x.iQ9TN6l19KkqQO6JUL9qnZynIy9sX1Jlfe2LsfERwjFUJeqgYqh9SKSjHaxgKz5htaqfBscYKkI!/b&bo=OQLFATkCxQEDGTw!&rf=viewer_4)
-
-### ARl
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm4Rci70abP1S2WdzcACckwtbt6fPp8Pzic8kIfcrPMwbEOd0e8Rjiza6zOiiLHX4RO0QO18lnUL6UL8An72bkfw!/b&bo=NwLKATcCygEDGTw!&rf=viewer_4)
