@@ -1,5 +1,10 @@
-## avg mean and std of ImageNet
-### Config
+## Comparison
+使用ImageNet标准化与公司章程数据集标准化和不使用标准化训练比较图如下，具体训练数据见附录。
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn8xKN8OVOhd8DtBE4b3O3kx5Bune2sn9R3DJmW5qRu.jy6YgAi1JVMyzBm3U.FWMLA!!/b&bo=AgNaAgIDWgIDCSw!&rf=viewer_4)
+
+## 附录
+### avg mean and std of ImageNet
+#### Config
 - batchsize : 2
 - flip_ratio : 0
 - learning_rate : 1e-4
@@ -8,8 +13,8 @@
 - shuffle : False
 - test_dataset_pad_mode : non-fixed
 
-### Evaluation results for bbox
-#### Average Precision
+#### Evaluation results for bbox
+##### Average Precision
 | Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
 |:-----:|:----:|:----:|:----:|:---:|:-----:|:-----:|
 |   500 |  0.9 |  3.9 |  0.3 | nan |   0.0 |   0.9 |
@@ -32,7 +37,7 @@
 |  9500 | 38.8 | 72.3 | 36.8 | nan |  33.3 |  38.9 |
 | 10000 | 34.1 | 69.5 | 28.8 | nan |  28.6 |  34.1 |
 
-#### Average Recall
+##### Average Recall
 | Batch |  AR1 | AR10 | AR100 | ARs |  ARm |  ARl |
 |:-----:|:----:|:----:|:-----:|:---:|:----:|:----:|
 |   500 |  0.8 |  3.8 |   5.8 | nan |  0.0 |  6.0 |
@@ -55,8 +60,8 @@
 |  9500 | 33.4 | 51.9 |  52.7 | nan | 46.5 | 52.0 |
 | 10000 | 30.3 | 48.7 |  50.0 | nan | 46.2 | 49.5 |
 
-## avg mean and std of Company Articles Dataset
-### Config
+### avg mean and std of Company Articles Dataset
+#### Config
 - batchsize : 2
 - flip_ratio : 0
 - learning_rate : 1e-4
@@ -65,8 +70,8 @@
 - shuffle : False
 - test_dataset_pad_mode : non-fixed
 
-### Evaluation results for bbox
-#### Average Precision
+#### Evaluation results for bbox
+##### Average Precision
 | Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
 |:-----:|:----:|:----:|:----:|:---:|:-----:|:-----:|
 |   500 |  0.3 |  1.4 |  0.0 | nan |   0.0 |   0.3 |
@@ -99,7 +104,7 @@
 | 14000 | 55.5 | 86.5 | 68.9 | nan |  44.8 |  55.1 |
 
 
-#### Average Recall
+##### Average Recall
 | Batch |  AR1 | AR10 | AR100 | ARs |  ARm |  ARl |
 |:-----:|:----:|:----:|:-----:|:---:|:----:|:----:|
 |   500 |  0.8 |  2.2 |   2.7 | nan |  0.0 |  2.9 |
@@ -131,8 +136,8 @@
 | 13500 |  3.5 |  3.7 |   3.7 | nan |  2.6 |  4.2 |
 | 14000 | 38.8 | 64.6 |  65.0 | nan | 61.2 | 63.8 |
 
-## without avg mean and std
-### Config
+### without avg mean and std
+#### Config
 - batchsize : 2
 - flip_ratio : 0
 - learning_rate : 1e-4
@@ -141,8 +146,8 @@
 - shuffle : False
 - test_dataset_pad_mode : non-fixed
 
-### Evaluation results for bbox
-#### Average Precision
+#### Evaluation results for bbox
+##### Average Precision
 | Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
 |:-----:|:----:|:----:|:----:|:---:|:-----:|:-----:|
 |   500 |  0.3 |  1.3 |  0.0 | nan |   0.0 |   0.3 |
@@ -166,7 +171,7 @@
 |  9500 | 14.7 | 35.8 |  8.5 | nan |   9.7 |  15.7 |
 | 10000 | 51.0 | 88.5 | 52.1 | nan |  41.6 |  50.6 |
 
-#### Average Recall
+##### Average Recall
 | Batch |  AR1 | AR10 | AR100 | ARs |  ARm |  ARl |
 |:-----:|:----:|:----:|:-----:|:---:|:----:|:----:|
 |   500 |  0.4 |  2.1 |   2.1 | nan |  0.0 |  2.2 |
@@ -190,5 +195,3 @@
 |  9500 | 14.2 | 21.0 |  21.0 | nan | 10.1 | 22.5 |
 | 10000 | 37.0 | 59.9 |  60.3 | nan | 53.8 | 60.0 |
 
-## Comparison
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn8xKN8OVOhd8DtBE4b3O3kx5Bune2sn9R3DJmW5qRu.jy6YgAi1JVMyzBm3U.FWMLA!!/b&bo=AgNaAgIDWgIDCSw!&rf=viewer_4)
