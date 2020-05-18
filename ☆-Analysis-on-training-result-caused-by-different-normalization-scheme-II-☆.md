@@ -1,5 +1,37 @@
-## without avg mean and std
-### Config
+## Comparison
+使用ImageNet标准化与不使用标准化损失函数比较如下。
+### Loss
+#### rpn_cls
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm4rousSz5CSD2sqlVrZATyFXV9kKfHW5JdCE8SZTehnsuVyBGSUhKuerfBrsaR.H.FSup0I6nFo5qZ9h08bRq*4!/b&bo=4gJrAuICawIDGTw!&rf=viewer_4)
+
+#### rpn_box
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn.c6i0WSEymQ1ofPUt85zRVmfSI8QZvhIVixje5ARfSx*xBUoqRFAMxj5J3tC2z33w!!/b&bo=6AJpAugCaQIDCSw!&rf=viewer_4)
+
+#### rcnn_cls
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn8tY32qia7y.y0Si5KeHwlbwyEQgwaLlVka7I9.dgV5.RyjkVrmTbxfdC1XKxVrn2w!!/b&bo=5gJrAuYCawIDCSw!&rf=viewer_4)
+
+#### rcnn_box
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm8tcMbZPBI5d6ksyZsNEYnajyFZ7xyQA8iQJ3JVT4arYo0Ro*f0yOw8AuU091Lx6fxdsMYPfSunQXS.uziCJG68!/b&bo=6wJqAusCagIDGTw!&rf=viewer_4)
+
+### Evaluation
+### ImageNet's Mean and Std & Without Normalization
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpmxIT4b**SQhrHn6NAn98RVNPQvml82nEWGkQemceMb78Y2pOnzhC.ocBsHnTfSQm0YjwcvdKn.Bc*g4RzGizWbc!/b&bo=TALgAUwC4AEDGTw!&rf=viewer_4)
+### ImageNet's Mean and Std & ImageNet's Mean and Std of (1. 1. 1.)
+![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn79j8bmECsaLbrGqIkQR9e6VghAKSwSMIK6I5YF8fn.P92mzrg1uNmgkon7o1MDxaQ!!/b&bo=OALpATgC6QEDCSw!&rf=viewer_4)
+
+### Conclusion
+#### Loss
+无论是rpn_cls还是rcnn_cls，其损失的波动情况均明显小于rpn_bbox和rcnn_bbox  
+rpn_cls的损失均值明显低于rpn_bbox的损失均值
+rcnn_cls的损失均值与rcnn_bbox的损失均值较为接近
+通过损失比对图我们可以看到，不使用标准化比使用标准化的Loss可以下降的更低
+
+#### Evaluation
+通过测试效果比对图我们可以看到，不使用标准化的效果 > 使用ImageNet均值标准差的效果 > 使用ImageNet均值与全1标准差的效果
+
+## 附录
+### without avg mean and std
+#### Config
 - batchsize : 2
 - flip_ratio : 0
 - learning_rate : 1e-4
@@ -8,14 +40,14 @@
 - shuffle : False
 - test_dataset_pad_mode : non-fixed
 
-### Loss
-#### RPN
+#### Loss
+##### RPN
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn8ZvU6A*JYsM4jWewawGd.x1k5Diwear0fKE05Qczl1pHjP4PowiqL1IFLn1YeWUdw!!/b&bo=5QJuAuUCbgIDCSw!&rf=viewer_4)
-#### RCNN
+##### RCNN
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn4ixAYzuJDiv5yxUkwVffHCJvIuA2zOfNbG1FdqokNzs3wT0SDPzVcHIy7dDKjcNIA!!/b&bo=7AJuAuwCbgIDCSw!&rf=viewer_4)
 
-### Evaluation results for bbox
-#### Average Precision
+#### Evaluation results for bbox
+##### Average Precision
 | Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
 |:-----:|:----:|:----:|:----:|:---:|:-----:|:-----:|
 |   500 |  0.8 |  3.8 |  0.1 | nan |   0.0 |   0.8 |
@@ -47,7 +79,7 @@
 | 13500 | 54.6 | 85.2 | 66.8 | nan |  46.2 |  54.2 |
 | 14000 | 40.4 | 81.0 | 31.9 | nan |  38.0 |  39.6 |
 
-#### Average Recall
+##### Average Recall
 | Batch |  AR1 | AR10 | AR100 | ARs |  ARm |  ARl |
 |:-----:|:----:|:----:|:-----:|:---:|:----:|:----:|
 |   500 |  0.5 |  3.3 |   5.3 | nan |  0.0 |  5.3 |
@@ -79,11 +111,11 @@
 | 13500 | 39.3 | 63.1 |  63.6 | nan | 59.1 | 63.8 |
 | 14000 | 33.7 | 49.4 |  49.5 | nan | 44.0 | 49.7 |
 
-### Comparison with before
+#### Comparison with before
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn*TPtgNjbfxgHWdZaRIaPl33r2RhK49Y5sauDBvqhcdozGdSm3n*nqss1oVevoxyng!!/b&bo=OgLVAToC1QEDCSw!&rf=viewer_4)
 
-## avg mean and std of ImageNet
-### Config
+### avg mean and std of ImageNet
+#### Config
 - batchsize : 2
 - flip_ratio : 0
 - learning_rate : 1e-4
@@ -92,14 +124,14 @@
 - shuffle : False
 - test_dataset_pad_mode : non-fixed
 
-### Loss
-#### RPN
+#### Loss
+##### RPN
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm7swlrlmee2tcLf*z5ypdYhBKU8yx55hWeEDavrv0CPD5KxipJi9z7lz4xS*NO.NyOnGZatYf4NQuLLwef*aUjA!/b&bo=OwLJATsCyQEDGTw!&rf=viewer_4)
-#### RCNN
+##### RCNN
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn3732zSqU3KzBAOljguEzsU.rplK1D66VbUIwJXsxVIBlskLO0KgT*wXwCdPWf4zxw!!/b&bo=NwLVATcC1QEDCSw!&rf=viewer_4)
 
-### Evaluation results for bbox
-#### Average Precision
+#### Evaluation results for bbox
+##### Average Precision
 | Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
 |:-----:|:----:|:----:|:----:|:---:|:-----:|:-----:|
 |   500 |  1.5 |  6.2 |  0.2 | nan |   0.0 |   1.6 |
@@ -123,7 +155,7 @@
 |  9500 | 40.8 | 75.2 | 41.5 | nan |  30.4 |  40.8 |
 | 10000 | 38.3 | 73.5 | 37.0 | nan |  32.1 |  37.6 |
 
-#### Average Recall
+##### Average Recall
 | Batch |  AR1 | AR10 | AR100 | ARs |  ARm |  ARl |
 |:-----:|:----:|:----:|:-----:|:---:|:----:|:----:|
 |   500 |  1.6 |  7.0 |   9.2 | nan |  0.2 |  9.9 |
@@ -147,11 +179,11 @@
 |  9500 | 33.5 | 51.8 |  52.5 | nan | 40.2 | 52.2 |
 | 10000 | 31.3 | 49.3 |  50.3 | nan | 42.6 | 50.2 |
 
-### Comparison with before
+#### Comparison with before
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPnyu8dulCyJ5laj8Dcm9GdsNOoS*2inbyy.bxrWNjgoTxeH4mTU7hc4kjek.EW.8F8g!!/b&bo=RQLhAUUC4QEDCSw!&rf=viewer_4)
 
-## avg mean of ImageNet and avg std of (1. 1. 1.)
-### Config
+### avg mean of ImageNet and avg std of (1. 1. 1.)
+#### Config
 - batchsize : 2
 - flip_ratio : 0
 - learning_rate : 1e-4
@@ -160,14 +192,14 @@
 - shuffle : False
 - test_dataset_pad_mode : non-fixed
 
-### Loss
-#### RPN
+#### Loss
+##### RPN
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm.bkS2YN.5XqOa8lHCcI0TaXGGn2FJ0jID1AgvAXvzY5Pi*AJbqOcKnJM6xGqlDrFQlEh*qw8eFUDOUpBj7AzhI!/b&bo=PALTATwC0wEDGTw!&rf=viewer_4)
-#### RCNN
+##### RCNN
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm86fIPmTPmy8LgsYKO8TfBb5i3CZ5ISh5M1Z2Z29*esN2zjXP7ENyxtsudas.pcwQeEEJJkU7XWXlTa6394YYfM!/b&bo=XwLwAV8C8AEDGTw!&rf=viewer_4)
 
-### Evaluation results for bbox
-#### Average Precision
+#### Evaluation results for bbox
+##### Average Precision
 | Batch |  AP  | AP50 | AP75 | APs |  APm  |  APl  |
 |:-----:|:----:|:----:|:----:|:---:|:-----:|:-----:|
 |   500 |  1.0 |  4.3 |  0.1 | nan |   0.0 |   1.0 |
@@ -191,7 +223,7 @@
 |  9500 | 31.8 | 62.4 | 29.7 | nan |  27.4 |  31.8 |
 | 10000 | 30.5 | 61.8 | 28.1 | nan |  30.4 |  29.9 |
 
-#### Average Recall
+##### Average Recall
 | Batch |  AR1 | AR10 | AR100 | ARs |  ARm |  ARl |
 |:-----:|:----:|:----:|:-----:|:---:|:----:|:----:|
 |   500 |  0.6 |  3.9 |   5.7 | nan |  0.0 |  5.8 |
@@ -215,22 +247,3 @@
 |  9500 | 30.0 | 46.3 |  48.0 | nan | 41.4 | 47.8 |
 | 10000 | 29.4 | 45.1 |  47.1 | nan | 44.2 | 46.5 |
 
-## Comparison
-### Loss
-#### rpn_cls
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm4rousSz5CSD2sqlVrZATyFXV9kKfHW5JdCE8SZTehnsuVyBGSUhKuerfBrsaR.H.FSup0I6nFo5qZ9h08bRq*4!/b&bo=4gJrAuICawIDGTw!&rf=viewer_4)
-
-#### rpn_box
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn.c6i0WSEymQ1ofPUt85zRVmfSI8QZvhIVixje5ARfSx*xBUoqRFAMxj5J3tC2z33w!!/b&bo=6AJpAugCaQIDCSw!&rf=viewer_4)
-
-#### rcnn_cls
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn8tY32qia7y.y0Si5KeHwlbwyEQgwaLlVka7I9.dgV5.RyjkVrmTbxfdC1XKxVrn2w!!/b&bo=5gJrAuYCawIDCSw!&rf=viewer_4)
-
-#### rcnn_box
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm8tcMbZPBI5d6ksyZsNEYnajyFZ7xyQA8iQJ3JVT4arYo0Ro*f0yOw8AuU091Lx6fxdsMYPfSunQXS.uziCJG68!/b&bo=6wJqAusCagIDGTw!&rf=viewer_4)
-
-### Evaluation
-### ImageNet's Mean and Std & Without Normalization
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpmxIT4b**SQhrHn6NAn98RVNPQvml82nEWGkQemceMb78Y2pOnzhC.ocBsHnTfSQm0YjwcvdKn.Bc*g4RzGizWbc!/b&bo=TALgAUwC4AEDGTw!&rf=viewer_4)
-### ImageNet's Mean and Std & ImageNet's Mean and Std of (1. 1. 1.)
-![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/90yfO.8bOadXEE4MiHsPn79j8bmECsaLbrGqIkQR9e6VghAKSwSMIK6I5YF8fn.P92mzrg1uNmgkon7o1MDxaQ!!/b&bo=OALpATgC6QEDCSw!&rf=viewer_4)
