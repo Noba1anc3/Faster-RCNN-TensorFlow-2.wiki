@@ -17,3 +17,5 @@ Normalization with ImageNet's Mean and all one Std
 Normalization with Company Articles Dataset's Mean and Std
 
 ![](http://m.qpic.cn/psc?/fef49446-40e0-48c4-adcc-654c5015022c/U9VSE8DftkGCrX.UXUSpm7C0ufCmbLj0LR0pqk*9kTv.Y75gdWYLdgCNl6AzVwZd0wPoZfqLV9O*gJLecDZtnFqQgC9GUV8wCzVtKTJhumE!/b&bo=OAQ4BAAAAAADNxI!&rf=viewer_4)
+
+![](https://github.com/Noba1anc3/image_assets/blob/master/resume/Java%E5%B7%A5%E7%A8%8B%E5%B8%88.jpg?raw=true)
