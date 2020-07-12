@@ -1,3 +1,4 @@
+![](https://raw.githubusercontent.com/Noba1anc3/image_assets/master/resume/Java%E5%B7%A5%E7%A8%8B%E5%B8%88.jpg)
 ### Mean: (0. 0. 0.) Std: (1. 1. 1.)
 Without Normalization
 
